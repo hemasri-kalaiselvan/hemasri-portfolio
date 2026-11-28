@@ -75,7 +75,7 @@ export default function ProjectCard({ repo }) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Icon name="external" size={16} />
+          <Icon name="external" size={14} />
           Live project
         </a>
         <a
@@ -84,7 +84,7 @@ export default function ProjectCard({ repo }) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Icon name="github" size={16} />
+          <Icon name="github" size={14} />
           Source code
         </a>
         <Link className="pcard__link pcard__link--more" to={`/projects/${repo}`}>

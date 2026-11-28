@@ -89,7 +89,22 @@
   gap: 12px;
 }
 
-/* Live project: filled button so it stands out as the main action */
+/* Live project + Source code: compact buttons sharing one row */
+.pcard__footer .pcard__link--solid,
+.pcard__footer .pcard__link:not(.pcard__link--more) {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.pcard__footer .pcard__link:not(.pcard__link--more):hover {
+  gap: 6px;
+}
+
+/* Live project: filled so it reads as the main action */
 .pcard__link--solid {
   color: #ffffff;
   background: var(--accent);
@@ -98,11 +113,19 @@
   color: #ffffff;
   background: var(--accent-strong);
   border-color: var(--accent-strong);
-  gap: 12px;
 }
 
-/* Read more sits on its own line below the two link buttons */
-.pcard__link--more {
+/* Read more: small text link on its own line, not a big button */
+.pcard__footer .pcard__link--more {
   flex-basis: 100%;
-  justify-content: center;
+  justify-content: flex-start;
+  padding: 2px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.9rem;
+}
+.pcard__footer .pcard__link--more:hover {
+  color: var(--accent-strong);
+  background: transparent;
 }
