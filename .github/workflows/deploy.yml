@@ -4,9 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * *'   # daily, so solved counts refresh without a push
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -24,6 +26,19 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Update problems-solved counts
+        run: node scripts/update-stats.mjs
+      - name: Save updated counts to the repo
+        run: |
+          if ! git diff --quiet src/data/stats.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/stats.json
+            git commit -m "chore: update problems-solved counts"
+            git push origin HEAD:main
+          else
+            echo "No change in counts"
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
