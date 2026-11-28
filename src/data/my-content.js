@@ -293,7 +293,7 @@ export const projects = [
   'game-shelf',
   'habit-tracker',
   'student-report',
-  'hemasri-portfolio',  
+  'hemasri-portfolio',  'family-expense'
 ]
 
 
