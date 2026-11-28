@@ -62,6 +62,9 @@
   margin-top: auto;
   padding-top: 16px;
   border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 .pcard__link {
   display: inline-flex;
@@ -84,4 +87,22 @@
   background: var(--accent);
   border-color: var(--accent);
   gap: 12px;
+}
+
+/* Live project: filled button so it stands out as the main action */
+.pcard__link--solid {
+  color: #ffffff;
+  background: var(--accent);
+}
+.pcard__link--solid:hover {
+  color: #ffffff;
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  gap: 12px;
+}
+
+/* Read more sits on its own line below the two link buttons */
+.pcard__link--more {
+  flex-basis: 100%;
+  justify-content: center;
 }

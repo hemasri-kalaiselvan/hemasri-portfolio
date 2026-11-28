@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from './Icon'
-import { loadProject, prettyRepoName } from '../lib/readme'
+import { loadProject, prettyRepoName, repoUrl } from '../lib/readme'
 import './ProjectCard.css'
 
 // A project card is built from its GitHub repo README.
@@ -30,6 +30,9 @@ export default function ProjectCard({ repo }) {
   const tech = data?.tech || []
   const tools = data?.tools || []
   const aiTools = data?.aiTools || []
+  // Same rule as the project page: the README's "**Live:**" URL if given,
+  // otherwise the GitHub Pages address for this repo.
+  const liveUrl = data?.liveUrl || `https://hemasri-kalaiselvan.github.io/${repo}/`
 
   return (
     <article className="pcard card">
@@ -66,7 +69,25 @@ export default function ProjectCard({ repo }) {
       )}
 
       <div className="pcard__footer">
-        <Link className="pcard__link" to={`/projects/${repo}`}>
+        <a
+          className="pcard__link pcard__link--solid"
+          href={liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="external" size={16} />
+          Live project
+        </a>
+        <a
+          className="pcard__link"
+          href={repoUrl(repo)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="github" size={16} />
+          Source code
+        </a>
+        <Link className="pcard__link pcard__link--more" to={`/projects/${repo}`}>
           Read more
           <Icon name="arrowRight" size={16} />
         </Link>
