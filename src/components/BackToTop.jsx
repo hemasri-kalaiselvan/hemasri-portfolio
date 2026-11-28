@@ -8,17 +8,10 @@ export default function BackToTop() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0
-      setVisible(y > 250)
-    }
+    const onScroll = () => setVisible(window.scrollY > 400)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   const toTop = () => {
@@ -33,7 +26,7 @@ export default function BackToTop() {
       aria-label="Back to top"
       tabIndex={visible ? 0 : -1}
     >
-      <Icon name="arrowUp" size={24} />
+      <Icon name="arrowUp" size={20} />
     </button>
   )
 }
