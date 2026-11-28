@@ -91,6 +91,7 @@
 }
 
 html {
+  overflow-x: hidden; /* stop the page from scrolling sideways on phones */
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -110,6 +111,8 @@ html {
 
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.7;
