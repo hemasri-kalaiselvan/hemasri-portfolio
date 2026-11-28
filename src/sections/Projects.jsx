@@ -10,7 +10,7 @@ export default function Projects() {
   return (
     <Section
       id="projects"
-      title="Projects & AI Exploration"
+      title="Vibe Coding Projects & AI Exploration"
     >
       <div className="projects__flow" aria-label="Exploration approach">
         {PHASES.map((phase, i) => (
