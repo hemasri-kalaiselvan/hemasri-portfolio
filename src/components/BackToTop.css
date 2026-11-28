@@ -2,22 +2,22 @@
    fades/slides in at the bottom-right corner. */
 .backtotop {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 90;
+  right: 16px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 1000;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   padding: 0;
 
   color: #fff;
   background: var(--accent);
-  border: none;
   border-radius: 50%;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  border: 2px solid #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
   cursor: pointer;
 
   /* hidden state */
